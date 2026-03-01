@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "author": "den tes",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-gas-sensor", "id": "gas1", "top": -74.1, "left": -175.4, "attrs": {} },
+    { "type": "chip-bme-280", "id": "chip1", "top": 106.62, "left": 168, "attrs": {} },
+    { "type": "chip-neo6m-gps", "id": "chip2", "top": 164.22, "left": 168, "attrs": {} },
+    { "type": "wokwi-dht22", "id": "dht1", "top": -153.3, "left": 205.8, "attrs": {} }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "gas1:VCC", "esp:5V", "red", [ "h28.8", "v229.5" ] ],
+    [ "gas1:GND", "esp:GND.2", "black", [ "h0" ] ],
+    [ "gas1:DOUT", "esp:4", "purple", [ "h19.2", "v287.7", "h134.4", "v-96" ] ],
+    [ "gas1:AOUT", "esp:34", "cyan", [ "h9.6", "v153.6" ] ],
+    [ "chip1:VCC", "esp:3V3", "red", [ "h-48", "v-105.6", "h-124.8" ] ],
+    [ "chip1:GND", "esp:GND.3", "black", [ "h-57.6", "v-38.4" ] ],
+    [ "chip1:SCL", "esp:22", "purple", [ "h-142.19", "v-67.2" ] ],
+    [ "chip1:SDA", "esp:21", "cyan", [ "v0" ] ],
+    [ "chip2:VCC", "esp:3V3", "red", [ "h-28.8", "v-182.4", "h-134.4" ] ],
+    [ "chip2:GND", "esp:GND.3", "black", [ "h0" ] ],
+    [ "chip2:RX", "esp:TX", "green", [ "h-161.39", "v-115.2" ] ],
+    [ "chip2:TX", "esp:RX", "green", [ "h11.41", "v-115.2" ] ],
+    [ "dht1:VCC", "esp:3V3", "red", [ "v19.2", "h-192", "v48" ] ],
+    [ "dht1:GND", "esp:GND.2", "black", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}
